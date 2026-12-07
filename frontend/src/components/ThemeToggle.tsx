@@ -10,7 +10,7 @@ export function ThemeToggle() {
   function flip() {
     const next = light ? "dark" : "light";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem("qrc-theme", next);
+    localStorage.setItem("hawcrypt-theme", next);
     setLight(!light);
   }
   const label = light ? "Switch to dark appearance" : "Switch to light appearance";

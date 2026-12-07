@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Loader } from "@/components/Brand";
 import { Card, Notice } from "@/components/ui";
 import { getJSON } from "@/lib/api";
 import { ANSWER_ORDER, type Methodology } from "@/lib/methodology";
@@ -10,7 +11,7 @@ export default function MethodologyPage() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { getJSON<Methodology>("/methodology").then(setM).catch((e) => setError((e as Error).message)); }, []);
   if (error) return <Notice tone="error">Could not load the methodology: {error}</Notice>;
-  if (!m) return <p className="text-[14px] text-text-3">Loading</p>;
+  if (!m) return <Loader label="Loading the methodology" />;
   let lo = 0;
   return (
     <div className="enter mx-auto max-w-[820px] space-y-4">
@@ -69,7 +70,7 @@ export default function MethodologyPage() {
             return <li key={b.label} className="flex justify-between py-2.5"><span className="text-text">{b.label}</span><span className="num text-text-2">{range}</span></li>;
           })}
         </ul>
-        <p className="mt-4 text-[13px] text-text-3">Bands are QuantumReady maturity levels, not NIST categories or a compliance status.</p>
+        <p className="mt-4 text-[13px] text-text-3">Bands are HawCrypt maturity levels, not NIST categories or a compliance status.</p>
       </Card>
 
       <Card title="5. Gaps come from specific answers">

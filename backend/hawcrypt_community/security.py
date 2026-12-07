@@ -11,7 +11,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 
 MAX_BODY_BYTES = 64 * 1024  # 25 answers with justifications fit in a few kilobytes
-TRUST_PROXY = os.getenv("QRC_TRUST_PROXY", "0") == "1"
+TRUST_PROXY = os.getenv("HAWCRYPT_TRUST_PROXY", "0") == "1"
 
 HEADERS = {
     "X-Content-Type-Options": "nosniff",
@@ -27,7 +27,7 @@ API_CSP = "default-src 'none'; frame-ancestors 'none'"
 
 def client_ip(request: Request) -> str:
     """The caller's address. X-Forwarded-For is trusted only behind a proxy you control
-    (QRC_TRUST_PROXY=1); otherwise anyone could pick their own rate-limit bucket."""
+    (HAWCRYPT_TRUST_PROXY=1); otherwise anyone could pick their own rate-limit bucket."""
     if TRUST_PROXY:
         forwarded = request.headers.get("x-forwarded-for", "")
         if forwarded:

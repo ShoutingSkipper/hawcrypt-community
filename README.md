@@ -1,13 +1,13 @@
 <div align="center">
 
-# QuantumReady Community
+# HawCrypt Community
 
 **A free, open-source self-assessment of your organisation's readiness for post-quantum cryptography.**
 
 Twenty-five questions across five areas. A deterministic score, a maturity band, a dashboard with
 charts, and a PDF report to share with management. No account, and nothing stored on the server.
 
-[![CI](https://github.com/ShoutingSkipper/quantumready-community/actions/workflows/ci.yml/badge.svg)](https://github.com/ShoutingSkipper/quantumready-community/actions/workflows/ci.yml)
+[![CI](https://github.com/ShoutingSkipper/hawcrypt-community/actions/workflows/ci.yml/badge.svg)](https://github.com/ShoutingSkipper/hawcrypt-community/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-Apache--2.0-4d7c0f)
 ![Python](https://img.shields.io/badge/python-3.11+-0b0d10)
 ![Next.js](https://img.shields.io/badge/Next.js-15-0b0d10)
@@ -48,15 +48,15 @@ This tool asks those questions in a consistent, repeatable way.
 Requires Python 3.11+ and Node.js 20+.
 
 ```bash
-git clone https://github.com/ShoutingSkipper/quantumready-community.git
-cd quantumready-community
+git clone https://github.com/ShoutingSkipper/hawcrypt-community.git
+cd hawcrypt-community
 
 # Backend: http://127.0.0.1:8000
 cd backend
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-uvicorn qrc.app:app --port 8000
+uvicorn hawcrypt_community.app:app --port 8000
 
 # Frontend: http://localhost:3000 (second terminal)
 cd frontend
@@ -64,7 +64,7 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>. The frontend proxies `/api/*` to the backend; set `QRC_API_ORIGIN` if the
+Open <http://localhost:3000>. The frontend proxies `/api/*` to the backend; set `HAWCRYPT_API_ORIGIN` if the
 backend runs elsewhere. All settings are in [`.env.example`](.env.example); none are secrets.
 
 ### Tests
@@ -149,5 +149,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as desc
 
 Provided "as is", without warranty of any kind. The assessment and its report are based solely on
 answers supplied by the user and are not verified. They are not legal, regulatory or security advice,
-not a certification, and not evidence of compliance with any standard. Maturity bands are QuantumReady
+not a certification, and not evidence of compliance with any standard. Maturity bands are HawCrypt
 levels, not NIST categories.

@@ -6,7 +6,7 @@ Open items found while preparing the first release. None block local use.
 
 - [ ] **Legal review of the licence choice.** Apache-2.0 is recommended in `DEPENDENCIES.md`; confirm it,
       and confirm the copyright holder named in `NOTICE`.
-- [ ] **Trademark.** Decide whether "QuantumReady" may be used by forks, and say so in the README.
+- [ ] **Trademark.** Decide whether "HawCrypt" may be used by forks, and say so in the README.
 - [ ] **Hosted instance.** If you run a public instance: privacy notice, hosting-provider access logs,
       and who operates it.
 

@@ -1,6 +1,6 @@
-"""QuantumReady assessment methodology 2.0.0: 25 questions in five weighted domains.
+"""HawCrypt assessment methodology 2.0.0: 25 questions in five weighted domains.
 
-Copied unchanged from the QuantumReady product so both give the same score for the same
+Copied unchanged from the HawCrypt product so both give the same score for the same
 answers. Risk-flag trigger logic lives only in RISK_FLAGS below; questions carry no trigger
 metadata of their own, so there is a single source of truth.
 """

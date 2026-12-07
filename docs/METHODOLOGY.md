@@ -1,7 +1,7 @@
 # Assessment methodology 2.0.0
 
 The same answers always produce the same result. The rules below are implemented in
-`backend/qrc/scoring.py` and `backend/qrc/methodology.py` and pinned by `backend/tests/test_scoring.py`.
+`backend/hawcrypt_community/scoring.py` and `backend/hawcrypt_community/methodology.py` and pinned by `backend/tests/test_scoring.py`.
 
 ## What the score measures
 
@@ -20,7 +20,7 @@ or proof that an organisation is quantum-safe.
 | GM | Governance and migration preparedness | 15% | GM01–GM05 |
 
 Every question has weight 1 within its area. The full question text is on the app's Methodology page
-and in `backend/qrc/methodology.py`.
+and in `backend/hawcrypt_community/methodology.py`.
 
 ## Answers
 
@@ -67,7 +67,7 @@ high (coverage ≥ 95%), medium (≥ 80%) or low.
 | above 60 to 80 | Advanced |
 | above 80 to 100 | Mature |
 
-Bands are QuantumReady maturity levels, not NIST categories.
+Bands are HawCrypt maturity levels, not NIST categories.
 
 ## Gaps (risk flags)
 
@@ -95,5 +95,5 @@ One recommendation per area scoring below 75, lowest area first.
 
 ## Origin
 
-Methodology 2.0.0 is the assessment used by the QuantumReady product, copied unchanged. A cross-check of
+Methodology 2.0.0 is the assessment used by the HawCrypt product, copied unchanged. A cross-check of
 5,000 random answer sets gave identical results in both implementations at the time of extraction.

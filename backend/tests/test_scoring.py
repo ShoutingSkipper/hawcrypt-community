@@ -2,10 +2,10 @@
 
 import pytest
 
-from qrc.insights import analyse
-from qrc.methodology import METHODOLOGY
-from qrc.schemas import meaningful
-from qrc.scoring import INSUFFICIENT, classify, score_assessment
+from hawcrypt_community.insights import analyse
+from hawcrypt_community.methodology import METHODOLOGY
+from hawcrypt_community.schemas import meaningful
+from hawcrypt_community.scoring import INSUFFICIENT, classify, score_assessment
 
 DOMAINS = METHODOLOGY["domains"]
 ALL_IDS = [q["id"] for d in DOMAINS for q in d["questions"]]

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // The browser talks only to this origin. /api/* is proxied to the FastAPI backend, which keeps
 // nothing: answers are scored or rendered per request.
-const API_ORIGIN = process.env.QRC_API_ORIGIN ?? "http://127.0.0.1:8000";
+const API_ORIGIN = process.env.HAWCRYPT_API_ORIGIN ?? "http://127.0.0.1:8000";
 const dev = process.env.NODE_ENV !== "production";
 
 const csp = [

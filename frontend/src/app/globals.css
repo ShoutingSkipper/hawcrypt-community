@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 /*
- * QuantumReady Community tokens. Dark neutral is the default identity; light is offered for
+ * HawCrypt Community tokens. Dark neutral is the default identity; light is offered for
  * printing and bright rooms. Lime is the one accent and means "your progress", nothing else.
- * Contrast (text on surface): dark text-2 #a8b0bd on #12151a 8.3:1, text-3 #8a93a1 5.9:1,
- * accent #a3e635 13:1; light text-3 #5f6774 on #ffffff 5.9:1, accent #4d7c0f 5.4:1.
+ * Contrast (text on surface): dark text-2 #a8b0bd on #0f1114 8.9:1, text-3 #8a93a1 6.3:1,
+ * accent #9af259 14:1; light text-3 #5f6774 on #ffffff 5.9:1, accent #4d7c0f 5.4:1.
  */
 :root {
   color-scheme: dark;
-  --bg: #0b0d10;
-  --surface: #12151a;
-  --surface-2: #181c22;
+  --bg: #060708;
+  --surface: #0f1114;
+  --surface-2: #161a1f;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #f2f4f7;
   --text-2: #a8b0bd;
   --text-3: #8a93a1;
-  --accent: #a3e635;
-  --accent-ink: #0b0d10;
-  --accent-soft: rgba(163, 230, 53, 0.1);
+  --accent: #9af259; /* the logo green */
+  --accent-ink: #060708;
+  --accent-soft: rgba(154, 242, 89, 0.1);
+  --brand-green: #9af259;
   --high: #f08a6c;
   --medium: #e8b64a;
   /* Ordinal answer ramp, strongest to weakest, then neutral states. */
-  --a-full: #a3e635;
+  --a-full: #9af259;
   --a-substantial: #7cb82f;
   --a-partial: #557f25;
   --a-informal: #35481f;
@@ -43,6 +44,7 @@
   --accent: #4d7c0f;
   --accent-ink: #ffffff;
   --accent-soft: rgba(77, 124, 15, 0.08);
+  --brand-green: #4f8f1c; /* logo green, darkened to stay visible on white (3.6:1) */
   --high: #b9472f;
   --medium: #946a0d;
   --a-full: #3f6212;
@@ -102,4 +104,40 @@ body {
     opacity: 0;
     transform: translateY(4px);
   }
+}
+
+/* Loading screen: the outline of the hawk is traced, then the body and eye fade in. */
+.hawk-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hawk-trace 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.hawk-fill {
+  opacity: 0;
+  animation: hawk-fill 1.8s ease-in-out infinite;
+}
+.hawk-eye {
+  opacity: 0;
+  animation: hawk-eye 1.8s ease-in-out infinite;
+}
+
+@keyframes hawk-trace {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  90%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes hawk-fill {
+  0%, 45% { opacity: 0; }
+  70%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes hawk-eye {
+  0%, 55% { opacity: 0; }
+  70%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hawk-trace { animation: none; stroke-dashoffset: 0; opacity: 0.4; }
+  .hawk-fill, .hawk-eye { animation: none; opacity: 1; }
 }

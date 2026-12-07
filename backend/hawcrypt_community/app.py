@@ -1,4 +1,4 @@
-"""QuantumReady Community API.
+"""HawCrypt Community API.
 
 Stateless: answers arrive with each request, are scored or rendered, and are not stored or
 logged. There are no accounts, sessions, cookies or assessment identifiers.
@@ -27,8 +27,8 @@ from .report import build_report
 from .schemas import NA_MIN, Assessment, ReportRequest
 from .security import MAX_BODY_BYTES, RateLimiter, security_headers
 
-score_limiter = RateLimiter(int(os.getenv("QRC_RATE_LIMIT_SCORE", "60")), 60)
-report_limiter = RateLimiter(int(os.getenv("QRC_RATE_LIMIT_REPORT", "10")), 60)
+score_limiter = RateLimiter(int(os.getenv("HAWCRYPT_RATE_LIMIT_SCORE", "60")), 60)
+report_limiter = RateLimiter(int(os.getenv("HAWCRYPT_RATE_LIMIT_REPORT", "10")), 60)
 
 
 def public_methodology() -> dict:
@@ -46,11 +46,11 @@ def public_methodology() -> dict:
 
 
 def create_app() -> FastAPI:
-    docs = os.getenv("QRC_ENABLE_DOCS", "1") == "1"
-    app = FastAPI(title="QuantumReady Community API", version=__version__,
+    docs = os.getenv("HAWCRYPT_ENABLE_DOCS", "1") == "1"
+    app = FastAPI(title="HawCrypt Community API", version=__version__,
                   docs_url="/api/docs" if docs else None, redoc_url=None, swagger_ui_oauth2_redirect_url=None,
                   openapi_url="/api/openapi.json" if docs else None)
-    origins = [o for o in os.getenv("QRC_CORS_ORIGINS", "").split(",") if o]
+    origins = [o for o in os.getenv("HAWCRYPT_CORS_ORIGINS", "").split(",") if o]
     if origins:  # only needed when the frontend is served from another origin
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
                            allow_headers=["Content-Type"], allow_credentials=False)

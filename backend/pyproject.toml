@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quantumready-community"
+name = "hawcrypt-community"
 version = "1.0.0"
 description = "Open-source post-quantum cryptography (PQC) readiness self-assessment: questionnaire, deterministic scoring and PDF report"
 requires-python = ">=3.11"
@@ -18,8 +18,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "httpx>=0.27", "pypdf>=4"]
 
+[tool.setuptools.package-data]
+hawcrypt_community = ["assets/*.png"]
+
 [tool.setuptools.packages.find]
-include = ["qrc*"]
+include = ["hawcrypt_community*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

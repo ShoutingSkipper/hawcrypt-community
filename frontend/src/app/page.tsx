@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Brand";
 
 const DOMAINS = [
   ["Cryptographic visibility", 25, "Do you know where cryptography is used and who owns it?"],
@@ -13,7 +14,11 @@ export default function Home() {
     <div className="enter">
       <section className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
         <div>
-          <p className="text-[13px] font-medium text-accent">Free and open source</p>
+          <div className="flex items-center gap-3">
+            <Logo className="h-9 w-auto text-text sm:h-11" />
+            <span className="rounded-md border border-line-strong px-1.5 py-0.5 text-[12px] text-text-2">Community</span>
+          </div>
+          <p className="mt-8 text-[13px] font-medium text-accent">Free and open source</p>
           <h1 className="mt-3 text-[32px] font-medium leading-[1.12] tracking-tight text-text sm:text-[42px]">
             How ready is your organisation for post-quantum cryptography?
           </h1>

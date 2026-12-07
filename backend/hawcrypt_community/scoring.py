@@ -1,4 +1,4 @@
-"""Deterministic readiness scoring, copied unchanged from the QuantumReady product.
+"""Deterministic readiness scoring, copied unchanged from the HawCrypt product.
 
 Domain score  D = sum(score_q * w_q) / sum(w_q for answered applicable q)
 Overall score R = sum(D_d * W_d)

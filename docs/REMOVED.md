@@ -1,6 +1,6 @@
 # Capabilities not included
 
-QuantumReady Community is the organisational self-assessment only. None of the following exist in this
+HawCrypt Community is the organisational self-assessment only. None of the following exist in this
 repository, as code, disabled routes, configuration or dependencies:
 
 - TLS and SSH endpoint scanning, hybrid key-exchange (ML-KEM) probes, live domain scanning

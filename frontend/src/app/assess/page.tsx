@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Loader } from "@/components/Brand";
 import { Button, Notice, cx } from "@/components/ui";
 import { getJSON } from "@/lib/api";
 import { ANSWER_ORDER, meaningful, type AnswerKey, type Methodology } from "@/lib/methodology";
@@ -24,7 +25,7 @@ export default function Assess() {
   useEffect(() => { if (loaded) saveAnswers(answers); }, [answers, loaded]);
 
   if (error) return <Notice tone="error">Could not load the questions: {error}. Is the API running?</Notice>;
-  if (!m) return <p className="text-[14px] text-text-3">Loading questions</p>;
+  if (!m) return <Loader label="Loading questions" />;
 
   const domain = m.domains[step];
   const min = m.na_min_justification;

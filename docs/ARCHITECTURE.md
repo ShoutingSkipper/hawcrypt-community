@@ -8,12 +8,12 @@
 └──────────────┘                                       └────────────┬─────────────┘
                                                                     │ /api/*
                                                        ┌────────────▼─────────────┐
-                                                       │ FastAPI (backend/qrc)    │
+                                                       │ FastAPI (backend/hawcrypt_community)    │
                                                        │ stateless, no storage    │
                                                        └──────────────────────────┘
 ```
 
-## Backend (`backend/qrc`)
+## Backend (`backend/hawcrypt_community`)
 
 | Module | Role |
 | --- | --- |
@@ -45,4 +45,4 @@ to it and an accessible label.
 ## Deployment
 
 Any host that runs a Python ASGI app and a Node.js app works. Put both behind one HTTPS origin, or set
-`QRC_API_ORIGIN` on the frontend. There is nothing to migrate or back up.
+`HAWCRYPT_API_ORIGIN` on the frontend. There is nothing to migrate or back up.

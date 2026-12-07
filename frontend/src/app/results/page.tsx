@@ -3,6 +3,7 @@
 import { Download, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Loader } from "@/components/Brand";
 import { BandScale, Distribution, DomainBars, Radar } from "@/components/Charts";
 import { Button, Card, Notice, cx, inputCls } from "@/components/ui";
 import { downloadReport, getJSON, payload, postJSON } from "@/lib/api";
@@ -32,7 +33,7 @@ export default function Results() {
       </div>
     );
   }
-  if (!r || !m || !answers) return <p className="text-[14px] text-text-3">Calculating</p>;
+  if (!r || !m || !answers) return <Loader label="Scoring your answers" />;
 
   const scored = r.overall_score != null;
   const short = r.domains.filter((d) => d.coverage < m.coverage.domain_min);
@@ -145,7 +146,7 @@ export default function Results() {
           <ul className="space-y-2 text-[14px] leading-relaxed text-text-2">
             <li>It reflects <span className="text-text">self-reported</span> organisational preparation for the move to post-quantum cryptography.</li>
             <li>It is not a technical cryptographic inventory, a vulnerability assessment, a certification or a compliance attestation.</li>
-            <li>It does not show that any system is quantum-safe. Maturity bands are QuantumReady levels, not NIST categories.</li>
+            <li>It does not show that any system is quantum-safe. Maturity bands are HawCrypt levels, not NIST categories.</li>
             <li>Knowing what must change needs a technical inventory of the cryptography actually in use: certificates, protocols, libraries and keys.</li>
           </ul>
           <Link href="/methodology" className="mt-4 inline-block text-[14px] text-accent underline-offset-4 hover:underline">How the score is calculated</Link>

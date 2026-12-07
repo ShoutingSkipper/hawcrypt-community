@@ -8,7 +8,7 @@ import type { AnswerKey } from "./methodology";
  */
 export type Entry = { answer: AnswerKey; justification?: string };
 export type Answers = Record<string, Entry>;
-const KEY = "qrc.assessment.v2";
+const KEY = "hawcrypt.assessment.v2";
 
 export function loadAnswers(): Answers {
   try {

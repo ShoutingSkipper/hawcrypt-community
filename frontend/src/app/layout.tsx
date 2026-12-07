@@ -23,14 +23,14 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "QuantumReady Community: PQC readiness self-assessment",
+  title: "HawCrypt Community: PQC readiness self-assessment",
   description: "A free, open-source 25-question self-assessment of your organisation's readiness for post-quantum cryptography.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b0d10" };
+export const viewport: Viewport = { themeColor: "#060708" };
 
 // Static string, no user input: applies a stored light/dark choice before first paint.
-const THEME_SCRIPT = `try{var t=localStorage.getItem("qrc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const THEME_SCRIPT = `try{var t=localStorage.getItem("hawcrypt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

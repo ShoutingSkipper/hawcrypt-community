@@ -6,9 +6,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 
-from qrc import app as app_module
-from qrc.methodology import METHODOLOGY
-from qrc.security import RateLimiter
+from hawcrypt_community import app as app_module
+from hawcrypt_community.methodology import METHODOLOGY
+from hawcrypt_community.security import RateLimiter
 
 ALL_IDS = [q["id"] for d in METHODOLOGY["domains"] for q in d["questions"]]
 
