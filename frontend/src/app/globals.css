@@ -22,6 +22,10 @@
   --brand-green: #9af259;
   --high: #f08a6c;
   --medium: #e8b64a;
+  --critical: #f0705f;
+  --unknown: #8d94a1;
+  --low: #8fa3c2;
+  --none: #6fcf8f;
   /* Ordinal answer ramp, strongest to weakest, then neutral states. */
   --a-full: #9af259;
   --a-substantial: #7cb82f;
@@ -47,6 +51,10 @@
   --brand-green: #4f8f1c; /* logo green, darkened to stay visible on white (3.6:1) */
   --high: #b9472f;
   --medium: #946a0d;
+  --critical: #b9392f;
+  --unknown: #6b7280;
+  --low: #4f6585;
+  --none: #2f7d4b;
   --a-full: #3f6212;
   --a-substantial: #65a30d;
   --a-partial: #a3d654;

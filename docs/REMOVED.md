@@ -1,19 +1,20 @@
 # Capabilities not included
 
-HawCrypt Community is the organisational self-assessment only. None of the following exist in this
-repository, as code, disabled routes, configuration or dependencies:
+HawCrypt Community is the organisational self-assessment plus a scan of one endpoint at a time, using
+HawCrypt's own TLS and SSH probes and risk model. None of the following exist in this repository, as code,
+disabled routes, configuration or dependencies:
 
-- TLS and SSH endpoint scanning, hybrid key-exchange (ML-KEM) probes, live domain scanning
-- DNS ownership verification and scan authorisation
+- Scanning more than one endpoint per request: ranges, lists, crawling, discovery or scheduled scans
+- Third-party scanning engines, their adapters and multi-engine consensus
+- DNS ownership verification, multi-tenant scan authorisation and quotas
 - Source-code scanning, repository and CI/CD integrations, uploaded scanner bundles
 - Cloud infrastructure discovery
 - Certificate and PKI discovery
 - Cryptographic asset inventory and findings, CBOM (CycloneDX) and SARIF export
 - Raw scanner evidence storage and ingestion
-- Scanner orchestration, worker processes and third-party scanner adapters
-- Multi-engine consensus scoring and technical evidence confidence
-- Automated migration mapping from discovered algorithms to NIST PQC standards
-- Continuous monitoring and re-scanning
+- Scanner orchestration and worker processes
+- Organisation-wide migration planning across many systems
+- Continuous monitoring, re-scanning and alerting
 - Business impact briefing built from technical findings
 - Accounts, organisations, roles, API keys, admin, analyst triage, lead capture and audit logs
 - Database, retention jobs and demo data

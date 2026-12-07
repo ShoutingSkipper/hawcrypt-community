@@ -24,6 +24,22 @@ Only the latest release on `main` receives fixes.
   `nosniff`, `no-referrer`, HSTS and `Cache-Control: no-store`. The web app sets its own CSP.
 - **No secrets.** The project needs no API keys or signing keys. Do not add any to the repository.
 
+## The endpoint scan (local mode)
+
+- **One target.** One host name or IP address and one port per request; URLs, paths, ranges and lists are
+  refused. The host is resolved once, every address is checked, and the connection is pinned to it.
+- **Never scanned:** link-local and cloud metadata addresses (`169.254.0.0/16`, `fd00:ec2::254`,
+  `100.100.100.200`), multicast, broadcast, unspecified and reserved addresses.
+- **Local only.** In `HAWCRYPT_MODE=public` the scan and report routes return 404. In local mode the API
+  answers only to local host names (`HAWCRYPT_ALLOWED_HOSTS`), which defeats DNS rebinding, and refuses
+  browser requests from other origins, which stops a website from making your machine scan your network.
+- **Explicit authorisation.** Each scan requires confirming that you own the endpoint or have permission.
+- **Hostile servers.** Everything a scanned server returns is HTML-escaped in reports. Reports carry a
+  `default-src 'none'` Content-Security-Policy and contain no scripts. Report files are addressed only by
+  128-bit random ids, so requests cannot read or delete files outside the reports folder.
+- **External tool.** `openssl` runs with no shell, a scrubbed environment and a timeout that kills its
+  whole process tree.
+
 ## Deployment notes
 
 - Serve over HTTPS.

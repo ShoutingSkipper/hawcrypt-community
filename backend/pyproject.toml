@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hawcrypt-community"
 version = "1.0.0"
-description = "Open-source post-quantum cryptography (PQC) readiness self-assessment: questionnaire, deterministic scoring and PDF report"
+description = "Open-source post-quantum cryptography (PQC) readiness: self-assessment questionnaire, single-endpoint TLS/SSH scan, dashboard and reports"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 dependencies = [
@@ -13,6 +13,7 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "pydantic>=2.8",
   "fpdf2>=2.8",
+  "cryptography>=43",
 ]
 
 [project.optional-dependencies]

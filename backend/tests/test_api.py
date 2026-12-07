@@ -115,6 +115,7 @@ def test_rate_limit(monkeypatch):
 def test_only_assessment_routes_exist():
     paths = {r.path for r in app_module.app.routes if hasattr(r, "methods")}
     assert paths - {"/api/docs", "/api/docs/oauth2-redirect", "/api/openapi.json"} == {
-        "/api/health", "/api/methodology", "/api/score", "/api/report"}
-    banned = ("scan", "finding", "asset", "cbom", "sarif", "import", "admin", "inventory", "lead", "auth", "token")
+        "/api/health", "/api/methodology", "/api/score", "/api/report",
+        "/api/scan", "/api/scan-reports", "/api/scan-reports/{report_id}"}
+    banned = ("finding", "asset", "cbom", "sarif", "import", "admin", "inventory", "lead", "auth", "token")
     assert not [p for p in paths if any(b in p for b in banned)]

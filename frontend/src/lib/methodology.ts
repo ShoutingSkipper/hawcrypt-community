@@ -47,3 +47,24 @@ export function meaningful(text: string | undefined, min: number): boolean {
   const t = (text ?? "").trim();
   return t.length >= min && (t.match(/\p{L}{2,}/gu) ?? []).length >= 2;
 }
+
+export type Risk = "critical" | "high" | "medium" | "unknown" | "low" | "none";
+export const RISK_LABEL: Record<Risk, string> = {
+  critical: "Act now", high: "Plan replacement", medium: "Fix old setting", unknown: "Not determined",
+  low: "Monitor", none: "Quantum-safe",
+};
+export interface ScanFinding {
+  category: string; component: string; observation: string; algorithm: string; purpose: string;
+  observation_type: string; confidence: string; quantum_risk: Risk; pqc_target: string | null;
+  recommended_action: string; priority: string;
+}
+export interface ScanSummary {
+  total: number; risk: Record<Risk, number>; quantum_vulnerable: number; pqc_key_exchange: boolean;
+  headline: string; migration_targets?: string[];
+}
+export interface ScanResult {
+  target: string; ip: string; port: number; protocol: "tls" | "ssh"; exposure: string; scanned_at: string;
+  duration_seconds: number; reached: boolean; errors: string[]; summary: ScanSummary; findings: ScanFinding[];
+  report_id: string;
+}
+export interface SavedReport { id: string; target: string; port: number; protocol: string; scanned_at: string; summary: ScanSummary }

@@ -23,15 +23,16 @@ export default function Home() {
             How ready is your organisation for post-quantum cryptography?
           </h1>
           <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-text-2">
-            Twenty-five questions across five areas, about fifteen minutes. You get a readiness score, a maturity
-            band, a breakdown by area and a report to share with management.
+            Twenty-five questions across five areas, about fifteen minutes, for a readiness score and a report to share
+            with management. Then scan one endpoint, a website, API, device or network service, to see the cryptography
+            it actually uses and what replaces it.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/assess" className="inline-flex min-h-11 items-center rounded-xl bg-accent px-5 text-[15px] font-medium text-accent-ink hover:opacity-90">
               Start the assessment
             </Link>
-            <Link href="/methodology" className="inline-flex min-h-11 items-center rounded-xl border border-line-strong px-5 text-[15px] text-text hover:bg-surface">
-              How scoring works
+            <Link href="/scan" className="inline-flex min-h-11 items-center rounded-xl border border-line-strong px-5 text-[15px] text-text hover:bg-surface">
+              Scan an endpoint
             </Link>
           </div>
           <ul className="mt-10 space-y-3 text-[14px] leading-relaxed text-text-2">
@@ -62,9 +63,9 @@ export default function Home() {
 
       <section className="mt-16 grid gap-4 sm:grid-cols-3">
         {[
-          ["Answer", "Pick the statement closest to where you are today, or Unknown. Mark a question not applicable only with a reason."],
-          ["Review", "See your score, maturity band, coverage, a chart per area, strengths, gaps and what to do first."],
-          ["Share", "Download a PDF report with charts, recommendations and the scoring method for your leadership team."],
+          ["Assess", "Answer 25 questions about owners, inventory, infrastructure, data and plans. Get a score, maturity band, strengths, gaps and a PDF for leadership."],
+          ["Scan one endpoint", "Point HawCrypt at one host and port. It reads protocol versions, key exchange, certificates or the SSH offer, and checks for hybrid ML-KEM."],
+          ["Keep the report", "Every scan is saved as a self-contained HTML report on your own machine, ready to open, print or share."],
         ].map(([t, d]) => (
           <div key={t} className="rounded-2xl border border-line p-5">
             <h3 className="text-[15px] font-medium text-text">{t}</h3>

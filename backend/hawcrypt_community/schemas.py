@@ -58,3 +58,20 @@ class ReportRequest(Assessment):
     def clean(cls, v: str | None) -> str | None:
         v = re.sub(r"[\x00-\x1f\x7f]", "", v or "").strip()
         return v or None
+
+
+class ScanRequest(BaseModel):
+    """Exactly one endpoint: one host name or IP address and one port."""
+    model_config = ConfigDict(extra="forbid")
+    target: str = Field(min_length=1, max_length=253)
+    port: int = Field(ge=1, le=65535)
+    protocol: Literal["tls", "ssh"] | None = None
+    data_sensitivity: Literal["low", "medium", "high"] = "medium"
+    authorised: bool
+
+    @field_validator("authorised")
+    @classmethod
+    def must_confirm(cls, v: bool) -> bool:
+        if not v:
+            raise ValueError("confirm that you own or are authorised to test this endpoint")
+        return v

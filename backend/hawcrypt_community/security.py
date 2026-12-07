@@ -7,7 +7,11 @@ import threading
 import time
 from collections import defaultdict, deque
 
+from urllib.parse import urlparse
+
 from fastapi import HTTPException, Request
+
+from .config import settings
 from fastapi.responses import JSONResponse
 
 MAX_BODY_BYTES = 64 * 1024  # 25 answers with justifications fit in a few kilobytes
@@ -73,3 +77,28 @@ async def security_headers(request: Request, call_next):
     if not request.url.path.startswith("/api/docs"):
         response.headers.setdefault("Content-Security-Policy", API_CSP)
     return response
+
+
+def _host_only(value: str) -> str:
+    value = value.strip().lower()
+    if value.startswith("["):
+        return value[: value.index("]") + 1] if "]" in value else value
+    return value.split(":")[0]
+
+
+def local_only(request: Request) -> None:
+    """Gate for the endpoint scan and saved reports.
+
+    - Off unless HAWCRYPT_MODE=local.
+    - The Host header must be a local name (HAWCRYPT_ALLOWED_HOSTS), which defeats DNS-rebinding pages.
+    - A browser request must come from a local origin, so a website you visit cannot make your
+      machine scan your network (cross-site request forgery against a local service).
+    """
+    if not settings.scan_enabled:
+        raise HTTPException(404, "The endpoint scan is only available when HawCrypt Community runs locally")
+    allowed = {_host_only(h) for h in settings.allowed_hosts}
+    if _host_only(request.headers.get("host", "")) not in allowed:
+        raise HTTPException(403, "Requests must be addressed to a local host name")
+    origin = request.headers.get("origin") or request.headers.get("referer")
+    if origin and _host_only(urlparse(origin).netloc) not in allowed:
+        raise HTTPException(403, "Cross-site requests to the local scanner are refused")

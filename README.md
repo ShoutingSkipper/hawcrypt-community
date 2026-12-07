@@ -2,10 +2,11 @@
 
 # HawCrypt Community
 
-**A free, open-source self-assessment of your organisation's readiness for post-quantum cryptography.**
+**Free, open-source post-quantum readiness: a self-assessment for your organisation and a scan of one endpoint.**
 
 Twenty-five questions across five areas. A deterministic score, a maturity band, a dashboard with
-charts, and a PDF report to share with management. No account, and nothing stored on the server.
+charts, and a PDF report to share with management. Then scan one website, API, device or network
+service for the cryptography it actually uses, with an HTML report saved on your own machine.
 
 [![CI](https://github.com/ShoutingSkipper/hawcrypt-community/actions/workflows/ci.yml/badge.svg)](https://github.com/ShoutingSkipper/hawcrypt-community/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-Apache--2.0-4d7c0f)
@@ -16,7 +17,7 @@ charts, and a PDF report to share with management. No account, and nothing store
 
 <br />
 
-<img src="docs/screenshots/results.jpg" alt="Results dashboard with readiness score, maturity band, radar chart and domain scores" width="100%" />
+<img src="docs/screenshots/results.png" alt="Results dashboard with readiness score, maturity band, radar chart and domain scores" width="100%" />
 
 </div>
 
@@ -42,6 +43,35 @@ This tool asks those questions in a consistent, repeatable way.
 - **A dashboard**: score, band, coverage, a radar chart and bar chart of the five areas, how questions were answered, strengths, gaps and priority recommendations.
 - **A PDF report** with the same content, the scoring method and a disclaimer, ready for a leadership meeting.
 - **An honest incomplete state**: below the coverage threshold, no band is shown.
+- **A single-endpoint scan** (run locally): one host and one port, TLS or SSH. HawCrypt's own probes read
+  protocol versions, the negotiated key exchange, a hybrid ML-KEM (`X25519MLKEM768`) probe, the
+  certificate chain and handshake signature, or the SSH algorithm offer. Every item is mapped to its NIST
+  post-quantum replacement (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA) by purpose.
+- **HTML scan reports on your disk**: each scan is saved as one self-contained HTML file (no scripts, no
+  external requests) in `~/HawCrypt Reports`, listed on the app's Reports page.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/scan.png" alt="Endpoint scan result with risk summary and findings" /></td>
+<td width="50%"><img src="docs/screenshots/scan-report.png" alt="Saved HTML scan report for github.com:443" /></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/assess.png" alt="Questionnaire with one area per step" /></td>
+<td width="50%"><img src="docs/screenshots/reports.png" alt="Saved scan reports on this computer" /></td>
+</tr>
+</table>
+
+### The endpoint scan
+
+| You want to check | Enter | Port | Probe |
+| --- | --- | --- | --- |
+| A website or domain | `example.com` | 443 | TLS |
+| An API | `api.example.com` | 443 | TLS |
+| A server, router or appliance | `192.168.1.10` | 22 | SSH |
+| Another network service | `mail.example.com` | 993, 636, 8443… | TLS |
+
+One host and one port per scan, by design: no ranges, lists or crawling. Only scan systems you own or are
+authorised to test; the app asks you to confirm each time.
 
 ## Quick start
 
@@ -112,6 +142,8 @@ Full details, including how gaps are raised: **[docs/METHODOLOGY.md](docs/METHOD
 
 - No account, no cookies, no analytics.
 - Answers are kept in your browser (localStorage) so you can resume. Clear them from the questionnaire page.
+- Scan reports are written only to your own disk (`HAWCRYPT_REPORTS_DIR`) and never uploaded. Delete them
+  from the Reports page.
 - The server receives answers only to score them or build the PDF, and keeps nothing. There is no
   assessment identifier, so nobody can fetch someone else's results.
 - An optional organisation name is printed on the PDF cover and not stored.
@@ -124,16 +156,29 @@ Full details, including how gaps are raised: **[docs/METHODOLOGY.md](docs/METHOD
 browser ──► Next.js (UI, proxies /api/*) ──► FastAPI (stateless)
   └─ answers in localStorage                    ├─ GET  /api/methodology
                                                 ├─ POST /api/score    → score, charts data
-                                                └─ POST /api/report   → PDF
+                                                ├─ POST /api/report   → PDF
+                                                └─ POST /api/scan     → one endpoint (local mode)
+                                                     └─ HTML report → ~/HawCrypt Reports
 ```
 
-No database, no background jobs, no external services. See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+No database, no background jobs, no external services. The scan uses Python's TLS stack and, when
+installed, OpenSSL 3.5+ for the hybrid ML-KEM probe. See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
-## Need more than a self-assessment?
+## Local mode and public deployments
 
-The questionnaire measures how prepared an organisation is to change its cryptography. Deciding what
-has to change also needs a technical inventory of the cryptography actually in use: certificates,
-protocols, libraries and keys. That is outside the scope of this project.
+`HAWCRYPT_MODE=local` (the default) is for running HawCrypt Community on your own machine: the endpoint
+scan is on, it may reach private addresses on your network, and reports are saved to your disk. The API
+then answers only to local host names and refuses cross-site browser requests, so a website you visit
+cannot use it to scan your network.
+
+`HAWCRYPT_MODE=public` is for a shared deployment: the scan and saved reports are switched off and only the
+questionnaire runs.
+
+## Need more than one endpoint?
+
+The questionnaire measures how prepared an organisation is to change its cryptography, and the scan shows
+one endpoint. A full migration plan needs an inventory of all the cryptography in use across systems,
+code, certificates and suppliers. That is outside the scope of this project.
 
 ## Contributing and security
 

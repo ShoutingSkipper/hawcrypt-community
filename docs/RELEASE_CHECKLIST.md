@@ -24,6 +24,10 @@ Open items found while preparing the first release. None block local use.
 - [ ] **Starlette test-client deprecation warning** (`httpx2`): harmless now, will need a test dependency
       update.
 
+- [ ] **Scan from a hosted instance.** Public mode switches the scan off. If a hosted scan is ever wanted, it
+      needs ownership verification, egress restrictions and abuse handling first.
+- [ ] **SSH probe coverage.** The SSH probe reads the algorithm offer only; host keys are not fetched.
+
 ## Nice to have
 
 - [ ] Translations (the copy uses British English).

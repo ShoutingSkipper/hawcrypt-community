@@ -23,7 +23,12 @@
 | `schemas.py` | Request validation: known question ids and answer values only, meaningful N/A reasons, no extra fields |
 | `report.py` | PDF report with fpdf2 drawing primitives (no browser or plotting library) |
 | `security.py` | Per-client rate limits, body-size limit, security headers |
-| `app.py` | Four routes: `GET /api/health`, `GET /api/methodology`, `POST /api/score`, `POST /api/report` |
+| `app.py` | Questionnaire routes (`/api/methodology`, `/api/score`, `/api/report`) and, in local mode, `POST /api/scan` and `/api/scan-reports` |
+| `endpoint_scan.py` | Runs one TLS or SSH scan and summarises it |
+| `scanner/` | HawCrypt TLS and SSH probes, normaliser, target rules (`guard.py`) and process sandbox |
+| `pqc.py`, `evidence.py` | Versioned risk model and finding builder: purpose-aware NIST PQC mapping, unknown never counted as safe |
+| `html_report.py`, `reports_store.py` | Self-contained HTML report; files in `HAWCRYPT_REPORTS_DIR` addressed by random ids |
+| `config.py` | `HAWCRYPT_MODE` (local or public) and scan settings |
 
 Every request carries the full set of answers. The backend scores them, returns the result or PDF, and
 forgets them. Because nothing is stored, there are no identifiers to guess and nothing to delete.
@@ -36,6 +41,8 @@ forgets them. Because nothing is stored, there are no identifiers to guess and n
 | `app/assess/page.tsx` | Questionnaire, one area per step, answers saved to localStorage as you go |
 | `app/results/page.tsx` | Dashboard: score, band scale, coverage, radar, bars, answer distribution, strengths, gaps, recommendations, report download |
 | `app/methodology/page.tsx` | How the score is calculated, generated from the API's methodology |
+| `app/scan/page.tsx` | Scan one endpoint and see the result |
+| `app/reports/page.tsx` | Saved HTML scan reports: open, download, delete |
 | `components/Charts.tsx` | Radar, domain bars, answer distribution and band scale, in plain SVG and CSS |
 | `lib/` | API client, local answer storage, types |
 
