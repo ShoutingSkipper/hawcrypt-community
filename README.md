@@ -142,8 +142,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as desc
 
 ## License
 
-[Apache License 2.0](LICENSE). Bundled IBM Plex fonts are under the SIL Open Font License 1.1
-([NOTICE](NOTICE)). Dependency licences are listed in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+[Apache License 2.0](LICENSE).  Dependency licences are listed in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 
 ## Disclaimer
 
