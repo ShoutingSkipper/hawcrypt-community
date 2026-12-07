@@ -1,0 +1,12 @@
+QuantumReady Community
+Copyright 2026 QuantumReady contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Bundled third-party material:
+
+- IBM Plex Sans and IBM Plex Mono fonts (frontend/src/app/fonts/), Copyright IBM Corp.,
+  licensed under the SIL Open Font License 1.1 (frontend/src/app/fonts/OFL.txt).
+
+Runtime dependencies are installed separately by pip and npm and are not included in this
+repository. Their licences are listed in docs/DEPENDENCIES.md.

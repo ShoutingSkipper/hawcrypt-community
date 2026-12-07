@@ -1,0 +1,20 @@
+name: Methodology question or proposal
+description: Questions about the questions, weights, bands or scoring rules
+labels: [methodology]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The scoring rules are deterministic and versioned (methodology 2.0.0). Changes to questions,
+        weights, answer values, bands or coverage rules need a new methodology version, so results
+        stay comparable. Please explain the reasoning and any sources.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Question or proposal
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Reasoning and sources
