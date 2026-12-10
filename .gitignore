@@ -19,3 +19,7 @@ out/
 # OS
 .DS_Store
 Thumbs.db
+# Built web interface copied into the Python package by frontend/scripts/bundle.mjs
+backend/hawcrypt_community/web/
+frontend/out/
+reports/

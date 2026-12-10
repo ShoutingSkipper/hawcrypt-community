@@ -27,6 +27,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 from . import __version__
 from . import html_report, reports_store
@@ -43,6 +45,12 @@ score_limiter = RateLimiter(int(os.getenv("HAWCRYPT_RATE_LIMIT_SCORE", "60")), 6
 report_limiter = RateLimiter(int(os.getenv("HAWCRYPT_RATE_LIMIT_REPORT", "10")), 60)
 scan_limiter = RateLimiter(int(os.getenv("HAWCRYPT_RATE_LIMIT_SCAN", "10")), 60)
 REPORT_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'"
+
+
+def web_dir() -> Path | None:
+    """The built web interface, bundled into release packages and the Docker image."""
+    path = Path(os.getenv("HAWCRYPT_WEB_DIR", Path(__file__).parent / "web"))
+    return path if (path / "index.html").is_file() else None
 
 
 def public_methodology() -> dict:
@@ -78,7 +86,8 @@ def create_app() -> FastAPI:
     @app.get("/api/health")
     def health():
         return {"status": "ok", "version": __version__, "scan_enabled": settings.scan_enabled,
-                "reports_dir": str(settings.reports_dir) if settings.scan_enabled else None}
+                "reports_dir": str(settings.reports_dir) if settings.scan_enabled else None,
+                "pro_url": settings.pro_url}
 
     @app.post("/api/scan")
     def scan(body: ScanRequest, request: Request):
@@ -133,6 +142,9 @@ def create_app() -> FastAPI:
             "Content-Disposition": 'attachment; filename="pqc-readiness-assessment.pdf"'})
 
     app.state.max_body = MAX_BODY_BYTES
+    web = web_dir()
+    if web is not None:  # one process serves the app and the API (release packages, Docker)
+        app.mount("/", StaticFiles(directory=web, html=True), name="web")
     return app
 
 

@@ -27,6 +27,10 @@ HEADERS = {
     "Cache-Control": "no-store",
 }
 API_CSP = "default-src 'none'; frame-ancestors 'none'"
+# The bundled web interface (Next.js static export) needs its own scripts, styles and fonts.
+WEB_CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+           "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; "
+           "base-uri 'self'; form-action 'self'; object-src 'none'")
 
 
 def client_ip(request: Request) -> str:
@@ -74,7 +78,14 @@ async def security_headers(request: Request, call_next):
     response = await call_next(request)
     for k, v in HEADERS.items():
         response.headers.setdefault(k, v)
-    if not request.url.path.startswith("/api/docs"):
+    path = request.url.path
+    if not path.startswith("/api/"):
+        response.headers.setdefault("Content-Security-Policy", WEB_CSP)
+        if not path.startswith("/_next/"):
+            response.headers["Cache-Control"] = "no-cache"
+        else:
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    elif not path.startswith("/api/docs"):
         response.headers.setdefault("Content-Security-Policy", API_CSP)
     return response
 

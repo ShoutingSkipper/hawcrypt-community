@@ -1,0 +1,10 @@
+# One command: docker compose up    then open http://localhost:8100
+services:
+  hawcrypt:
+    build: .
+    image: hawcrypt-community
+    ports:
+      - "127.0.0.1:8100:8100"   # reachable from this computer only
+    volumes:
+      - ./reports:/reports      # HTML scan reports land here
+    restart: unless-stopped

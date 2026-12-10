@@ -40,6 +40,18 @@ Only the latest release on `main` receives fixes.
 - **External tool.** `openssl` runs with no shell, a scrubbed environment and a timeout that kills its
   whole process tree.
 
+## Verifying a release
+
+Release wheels and container images carry signed build provenance (Sigstore, through GitHub artifact
+attestations), and each release lists SHA-256 checksums.
+
+```bash
+gh attestation verify hawcrypt_community-<version>-py3-none-any.whl --repo ShoutingSkipper/hawcrypt-community
+sha256sum -c SHA256SUMS
+```
+
+The app and the command line send no telemetry. The only outbound connections are the scans you start.
+
 ## Deployment notes
 
 - Serve over HTTPS.

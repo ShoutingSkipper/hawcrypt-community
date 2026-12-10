@@ -38,3 +38,51 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build
+
+  # The single-process app: web interface bundled into the Python package and served by the CLI.
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: npm ci && npm run bundle
+        working-directory: frontend
+      - run: pip install ./backend
+      - name: Serve and check
+        run: |
+          hawcrypt-community serve --no-browser --port 8100 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8100/api/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8100/ | grep -q HawCrypt
+          curl -fs http://127.0.0.1:8100/scan/ | grep -q HawCrypt
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t hawcrypt-community .
+      - name: Run and check
+        run: |
+          docker run -d --name hc -p 127.0.0.1:8100:8100 hawcrypt-community
+          for i in $(seq 1 30); do curl -fs http://localhost:8100/api/health && break; sleep 1; done
+          curl -fs http://localhost:8100/ | grep -q HawCrypt
+          docker exec hc hawcrypt-community scan github.com --authorised
+
+  # The repository as a GitHub Action, against a public endpoint.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: scan
+        uses: ./
+        with:
+          target: github.com
+          authorised: "true"
+          fail-on: none
+      - run: test -s hawcrypt-report.html && echo "vulnerable=${{ steps.scan.outputs.quantum-vulnerable }}"

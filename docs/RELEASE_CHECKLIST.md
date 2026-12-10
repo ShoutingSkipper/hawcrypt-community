@@ -32,4 +32,9 @@ Open items found while preparing the first release. None block local use.
 
 - [ ] Translations (the copy uses British English).
 - [ ] Export of answers as JSON so an assessment can be moved between browsers.
-- [ ] Container image and a one-command `docker compose up`.
+- [x] Container image and a one-command `docker compose up`.
+- [ ] **Publish the `v1` tag** so `uses: ShoutingSkipper/hawcrypt-community@v1` resolves, and make the
+      repository public (actions in private repositories can only be used by that repository).
+- [ ] **PyPI.** Publishing to PyPI would allow `pipx install hawcrypt-community`; until then install the
+      wheel from a release.
+- [ ] **Docker image on Docker Hub or GHCR** made public, once the repository is.

@@ -20,6 +20,10 @@ class Settings:
     allowed_hosts: list[str] = field(default_factory=lambda: [
         h.strip() for h in os.getenv("HAWCRYPT_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",") if h.strip()])
 
+    # Where the "need more than one endpoint?" link in reports points. A plain link, nothing is sent.
+    pro_url: str = field(default_factory=lambda: os.getenv(
+        "HAWCRYPT_PRO_URL", "https://github.com/ShoutingSkipper/hawcrypt-community#need-more-than-one-endpoint"))
+
     @property
     def scan_enabled(self) -> bool:
         return self.mode == "local"

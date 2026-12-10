@@ -75,16 +75,35 @@ authorised to test; the app asks you to confirm each time.
 
 ## Quick start
 
-Requires Python 3.11+ and Node.js 20+.
+### One command, with Docker
 
 ```bash
 git clone https://github.com/ShoutingSkipper/hawcrypt-community.git
 cd hawcrypt-community
+docker compose up
+```
 
+Open <http://localhost:8100>. Scan reports land in `./reports`. The port is published on `127.0.0.1` only,
+so nobody else on your network can use the scanner.
+
+### One command, with Python
+
+Install a release package (it contains the web interface), then start it:
+
+```bash
+pipx install ./hawcrypt_community-<version>-py3-none-any.whl   # from the Releases page
+hawcrypt-community                                              # opens http://127.0.0.1:8100
+```
+
+### From source, for development
+
+Requires Python 3.11+ and Node.js 20+.
+
+```bash
 # Backend: http://127.0.0.1:8000
 cd backend
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows: .venv\Scriptsctivate
 pip install -e ".[dev]"
 uvicorn hawcrypt_community.app:app --port 8000
 
@@ -94,8 +113,49 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>. The frontend proxies `/api/*` to the backend; set `HAWCRYPT_API_ORIGIN` if the
-backend runs elsewhere. All settings are in [`.env.example`](.env.example); none are secrets.
+The development frontend proxies `/api/*` to the backend; set `HAWCRYPT_API_ORIGIN` if it runs elsewhere.
+To build the single-process app yourself, run `npm run bundle` in `frontend` (it copies the web interface into
+the Python package) and then `hawcrypt-community`. All settings are in [`.env.example`](.env.example); none are
+secrets.
+
+## Scan from the terminal
+
+```bash
+hawcrypt-community scan example.com --authorised
+hawcrypt-community scan 192.168.1.10:22 --authorised --html router.html
+hawcrypt-community scan api.example.com:8443 --authorised --fail-on high --require-pqc
+```
+
+| Option | What it does |
+| --- | --- |
+| `--authorised` | Confirms you own or may test the endpoint. Required, like the checkbox in the app. |
+| `--html FILE`, `--json FILE`, `--markdown FILE` | Write the report in that format. |
+| `--save` | Also save the HTML report to your HawCrypt Reports folder. |
+| `--fail-on critical\|high\|medium` | Exit 1 if any finding is at that risk or worse. |
+| `--require-pqc` | Exit 1 unless the endpoint offers hybrid ML-KEM key exchange. |
+
+Exit codes: `0` passed, `1` a policy failed, `2` the endpoint could not be scanned.
+
+## Check an endpoint in CI
+
+The repository is also a GitHub Action. It scans one endpoint, writes the HTML report and a job summary,
+and fails the job when your policy is broken, so a release that loses post-quantum support is caught.
+
+```yaml
+- uses: ShoutingSkipper/hawcrypt-community@v1
+  with:
+    target: api.example.com
+    authorised: "true"        # you own or may test this endpoint
+    fail-on: critical         # or high, medium, none
+    require-pqc: "true"
+- uses: actions/upload-artifact@v4
+  if: always()
+  with:
+    name: hawcrypt-report
+    path: hawcrypt-report.html
+```
+
+Outputs: `quantum-vulnerable` (count) and `pqc-key-exchange` (`true` or `false`).
 
 ### Tests
 
@@ -140,7 +200,8 @@ Full details, including how gaps are raised: **[docs/METHODOLOGY.md](docs/METHOD
 
 ## Privacy
 
-- No account, no cookies, no analytics.
+- No account, no cookies, no analytics, no telemetry. The app and the command line never contact
+  HawCrypt; the only outbound connections are the scans you start.
 - Answers are kept in your browser (localStorage) so you can resume. Clear them from the questionnaire page.
 - Scan reports are written only to your own disk (`HAWCRYPT_REPORTS_DIR`) and never uploaded. Delete them
   from the Reports page.
@@ -177,8 +238,16 @@ questionnaire runs.
 ## Need more than one endpoint?
 
 The questionnaire measures how prepared an organisation is to change its cryptography, and the scan shows
-one endpoint. A full migration plan needs an inventory of all the cryptography in use across systems,
-code, certificates and suppliers. That is outside the scope of this project.
+one endpoint. A migration plan needs an inventory of all the cryptography in use across systems, code,
+certificates, keys and suppliers.
+
+That is what HawCrypt Pro does, usually delivered as a fixed-price PQC readiness assessment: every
+endpoint in scope, source code, certificate and key stores, cloud key services, a prioritised migration
+plan, and a mapping to what your regulator expects. Reports link here with a plain link; nothing is sent.
+Set `HAWCRYPT_PRO_URL` to change or remove the link (an empty value removes it).
+
+Community stays free and complete for what it does. It will not get batch scanning, code scanning,
+history or multi-user features; those are the paid edition.
 
 ## Contributing and security
 

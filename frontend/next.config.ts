@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 // nothing: answers are scored or rendered per request.
 const API_ORIGIN = process.env.HAWCRYPT_API_ORIGIN ?? "http://127.0.0.1:8000";
 const dev = process.env.NODE_ENV !== "production";
+// HAWCRYPT_STATIC_EXPORT=1 (scripts/bundle.mjs) builds plain files that the Python package serves
+// itself, so one process runs the whole app. Headers and the /api proxy are then set by FastAPI.
+const staticExport = process.env.HAWCRYPT_STATIC_EXPORT === "1";
 
 const csp = [
   "default-src 'self'",
@@ -18,7 +21,14 @@ const csp = [
   "object-src 'none'",
 ].join("; ");
 
-const nextConfig: NextConfig = {
+const exportConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  devIndicators: false,
+  images: { unoptimized: true },
+};
+
+const serverConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   async rewrites() {
@@ -38,4 +48,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default staticExport ? exportConfig : serverConfig;

@@ -18,7 +18,7 @@ const KINDS: { id: Kind; label: string; hint: string; port: number; protocol: "t
 ];
 
 export default function ScanPage() {
-  const [health, setHealth] = useState<{ scan_enabled: boolean; reports_dir: string | null } | null>(null);
+  const [health, setHealth] = useState<{ scan_enabled: boolean; reports_dir: string | null; pro_url?: string } | null>(null);
   const [kind, setKind] = useState<Kind>("domain");
   const [target, setTarget] = useState("");
   const [port, setPort] = useState(443);
@@ -122,12 +122,12 @@ export default function ScanPage() {
       </Card>
 
       {busy && <Loader label={`Scanning ${target}:${port}`} />}
-      {result && <Result r={result} />}
+      {result && <Result r={result} proUrl={health.pro_url} />}
     </div>
   );
 }
 
-function Result({ r }: { r: ScanResult }) {
+function Result({ r, proUrl }: { r: ScanResult; proUrl?: string }) {
   const url = `/api/scan-reports/${r.report_id}`;
   return (
     <section className="enter mt-6 space-y-4">
@@ -163,6 +163,12 @@ function Result({ r }: { r: ScanResult }) {
         </ul>
         <Link href="/reports" className="mt-4 inline-block text-[14px] text-accent underline-offset-4 hover:underline">All saved reports</Link>
       </Card>
+      {proUrl?.startsWith("http") && (
+        <p className="px-1 text-[13px] text-text-3">
+          This covers one endpoint. For every endpoint, your code, certificates and keys, with a plan mapped to your regulator,{" "}
+          <a href={proUrl} target="_blank" rel="noopener noreferrer" className="text-text-2 underline underline-offset-4 hover:text-text">see HawCrypt Pro</a>.
+        </p>
+      )}
     </section>
   );
 }

@@ -1,0 +1,94 @@
+name: HawCrypt endpoint scan
+description: >
+  Scan one TLS or SSH endpoint for quantum-vulnerable cryptography with HawCrypt Community and
+  fail the job when it breaks your policy. Writes an HTML report and a job summary.
+author: HawCrypt
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  target:
+    description: Host name or IP address, optionally with :port (one endpoint only).
+    required: true
+  port:
+    description: Port, if not given in target. Default 443, or 22 for ssh.
+    required: false
+    default: ""
+  protocol:
+    description: tls or ssh. Default ssh on ports 22 and 2222, otherwise tls.
+    required: false
+    default: ""
+  sensitivity:
+    description: Sensitivity of the data the endpoint handles (low, medium, high).
+    required: false
+    default: medium
+  fail-on:
+    description: Fail when any finding is at this risk or worse (critical, high, medium), or none.
+    required: false
+    default: none
+  require-pqc:
+    description: Fail unless the endpoint offers post-quantum (hybrid ML-KEM) key exchange.
+    required: false
+    default: "false"
+  report:
+    description: Where to write the HTML report.
+    required: false
+    default: hawcrypt-report.html
+  authorised:
+    description: Set to "true" to confirm you own or are authorised to test the endpoint. Required.
+    required: true
+
+outputs:
+  quantum-vulnerable:
+    description: Number of findings rated Act now or Plan replacement.
+    value: ${{ steps.scan.outputs.quantum-vulnerable }}
+  pqc-key-exchange:
+    description: true if post-quantum key exchange was negotiated or advertised.
+    value: ${{ steps.scan.outputs.pqc-key-exchange }}
+  report:
+    description: Path of the HTML report.
+    value: ${{ inputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+    - name: Install HawCrypt Community
+      shell: bash
+      run: python -m pip install --quiet "${GITHUB_ACTION_PATH}/backend"
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        HC_TARGET: ${{ inputs.target }}
+        HC_PORT: ${{ inputs.port }}
+        HC_PROTOCOL: ${{ inputs.protocol }}
+        HC_SENSITIVITY: ${{ inputs.sensitivity }}
+        HC_FAIL_ON: ${{ inputs.fail-on }}
+        HC_REQUIRE_PQC: ${{ inputs.require-pqc }}
+        HC_REPORT: ${{ inputs.report }}
+        HC_AUTHORISED: ${{ inputs.authorised }}
+      run: |
+        args=(scan "$HC_TARGET" --sensitivity "$HC_SENSITIVITY" --fail-on "$HC_FAIL_ON"
+              --html "$HC_REPORT" --json "$RUNNER_TEMP/hawcrypt.json" --markdown "$RUNNER_TEMP/hawcrypt.md")
+        [ -n "$HC_PORT" ] && args+=(--port "$HC_PORT")
+        [ -n "$HC_PROTOCOL" ] && args+=(--protocol "$HC_PROTOCOL")
+        [ "$HC_REQUIRE_PQC" = "true" ] && args+=(--require-pqc)
+        [ "$HC_AUTHORISED" = "true" ] && args+=(--authorised)
+        set +e
+        hawcrypt-community "${args[@]}"
+        status=$?
+        set -e
+        if [ -f "$RUNNER_TEMP/hawcrypt.md" ]; then
+          cat "$RUNNER_TEMP/hawcrypt.md" >> "$GITHUB_STEP_SUMMARY"
+          python - "$RUNNER_TEMP/hawcrypt.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        s = json.load(open(sys.argv[1]))["summary"]
+        print(f"quantum-vulnerable={s['quantum_vulnerable']}")
+        print(f"pqc-key-exchange={'true' if s['pqc_key_exchange'] else 'false'}")
+        PY
+        fi
+        exit $status

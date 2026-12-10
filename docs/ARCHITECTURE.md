@@ -28,7 +28,8 @@
 | `scanner/` | HawCrypt TLS and SSH probes, normaliser, target rules (`guard.py`) and process sandbox |
 | `pqc.py`, `evidence.py` | Versioned risk model and finding builder: purpose-aware NIST PQC mapping, unknown never counted as safe |
 | `html_report.py`, `reports_store.py` | Self-contained HTML report; files in `HAWCRYPT_REPORTS_DIR` addressed by random ids |
-| `config.py` | `HAWCRYPT_MODE` (local or public) and scan settings |
+| `config.py` | `HAWCRYPT_MODE` (local or public), scan settings, `HAWCRYPT_PRO_URL` |
+| `cli.py` | `hawcrypt-community` command: `serve` (the whole app in one process) and `scan` (terminal and CI, with `--fail-on` and `--require-pqc` gates) |
 
 Every request carries the full set of answers. The backend scores them, returns the result or PDF, and
 forgets them. Because nothing is stored, there are no identifiers to guess and nothing to delete.
@@ -49,7 +50,19 @@ forgets them. Because nothing is stored, there are no identifiers to guess and n
 Charts are hand-built SVG, so there is no charting dependency. Every chart has its numbers printed next
 to it and an accessible label.
 
+## Packaging
+
+- **Single process.** `npm run bundle` builds the frontend as a static export (`HAWCRYPT_STATIC_EXPORT=1`)
+  and copies it into `backend/hawcrypt_community/web`. FastAPI serves it at `/` with a page CSP, next to
+  `/api`. Release wheels and the Docker image contain it; a source checkout does not until you bundle.
+- **Docker.** `Dockerfile` (Debian trixie, OpenSSL 3.5 for the hybrid ML-KEM probe, non-root user) and
+  `docker-compose.yml`, which publishes port 8100 on `127.0.0.1` only.
+- **GitHub Action.** `action.yml` installs the package from the action's own checkout and runs `scan`.
+- **Releases.** `.github/workflows/release.yml` builds the wheel and image on a `v*` tag, with SHA-256
+  checksums and signed build provenance (GitHub artifact attestations).
+
 ## Deployment
 
-Any host that runs a Python ASGI app and a Node.js app works. Put both behind one HTTPS origin, or set
-`HAWCRYPT_API_ORIGIN` on the frontend. There is nothing to migrate or back up.
+Any host that runs a Python ASGI app and a Node.js app works, or the single-process build. Put it behind
+one HTTPS origin, or set `HAWCRYPT_API_ORIGIN` on the development frontend. There is nothing to migrate
+or back up.
