@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg" />
+  <img src="docs/logo-light.svg" alt="HawCrypt" width="320" />
+</picture>
+
 # HawCrypt Community
 
 **Free, open-source post-quantum readiness: a self-assessment for your organisation and a scan of one endpoint.**
